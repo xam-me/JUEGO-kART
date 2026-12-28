@@ -18,9 +18,14 @@ window.Graficos = (() => {
       vertexShader:`varying vec3 d; void main(){ d=position; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }`,
       fragmentShader:`uniform vec3 sol,arriba,abajo; uniform float brillo; varying vec3 d;
         void main(){ vec3 n=normalize(d); vec3 c=mix(abajo,arriba,pow(clamp(n.y,0.,1.),.55));
+          vec2 q=n.xz/(n.y+.12)*1.6; float nube=0., amp=.55;   // [v2] nubes
+          for(int i=0;i<4;i++){ vec2 e=floor(q), f=fract(q); f=f*f*(3.-2.*f);
+            #define H(p) fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453)
+            nube+=amp*mix(mix(H(e),H(e+vec2(1,0)),f.x),mix(H(e+vec2(0,1)),H(e+vec2(1,1)),f.x),f.y); q*=2.1; amp*=.5; }
+          c=mix(c, abajo*1.18+.04, smoothstep(.48,.82,nube)*smoothstep(.02,.25,n.y)*.8);
           float s=max(dot(n,sol),0.); c+=brillo*(vec3(8.,5.,2.5)*smoothstep(.9985,.9993,s)+vec3(1.,.55,.25)*pow(s,24.)*.6);
           gl_FragColor=vec4(c,1.); }`});
-    const o=new T.Mesh(new T.SphereGeometry(1800,24,16),m); o.frustumCulled=false; escena.add(o); return o;
+    const o=new T.Mesh(new T.SphereGeometry(3200,32,20),m); o.frustumCulled=false; escena.add(o); return o;
   }
 
   // AGUA con reflejo plano: la escena se dibuja otra vez desde "debajo"
@@ -36,7 +41,7 @@ window.Graficos = (() => {
           vec3 c=mix(vec3(.01,.22,.28), mix(vec3(.3,.5,.65),r*vec3(.55,.82,1.),usar), f);
           c=mix(c,niebla,smoothstep(300.,1300.,length(cameraPosition-w)));
           gl_FragColor=vec4(c,.72+.25*f); }`});
-    const p=new T.Mesh(new T.PlaneGeometry(4000,4000),m); p.rotation.x=-Math.PI/2; p.position.y=altura; escena.add(p);
+    const p=new T.Mesh(new T.PlaneGeometry(9000,9000),m); p.rotation.x=-Math.PI/2; p.position.y=altura; escena.add(p);
     const cam=new T.PerspectiveCamera(), dir=new T.Vector3(), corte=[new T.Plane(new T.Vector3(0,1,0),-altura+0.05)];
     return { u:m.uniforms, reflejar(cp){
       cam.copy(cp); cam.getWorldDirection(dir); const obj=cp.position.clone().addScaledVector(dir,10);
@@ -70,7 +75,7 @@ window.Graficos = (() => {
           gl_FragColor=vec4(s,1.); }`});
     const fin=new T.ShaderMaterial({vertexShader:vs,
       uniforms:{tex:{value:base.texture},prof:{value:base.depthTexture},glow:{value:a.texture},px:{value:new T.Vector2()},
-        cerca:{value:0.5},lejos:{value:4000},sol:{value:new T.Vector2()},rayos:{value:0},alta:{value:1},flash:{value:0}},
+        cerca:{value:0.5},lejos:{value:7000},sol:{value:new T.Vector2()},rayos:{value:0},alta:{value:1},flash:{value:0}},
       fragmentShader:`uniform sampler2D tex,prof,glow; uniform vec2 px,sol; uniform float cerca,lejos,rayos,alta,flash; varying vec2 v;
         float z(vec2 p){ float d=texture2D(prof,p).x; return cerca*lejos/(lejos-d*(lejos-cerca)); }
         void main(){ vec3 c=texture2D(tex,v).rgb; float d=z(v);
@@ -82,7 +87,7 @@ window.Graficos = (() => {
             float l=abs(z(v+ex)+z(v-ex)-2.*d)+abs(z(v+ey)+z(v-ey)-2.*d);
             c=mix(c,vec3(.02,.01,.04), smoothstep(.04,.12,l/d)*.75*(1.-smoothstep(90.,260.,d)));
             vec2 p=v, paso=(sol-v)/28.; float luz=0.;
-            for(int i=0;i<28;i++){ p+=paso; luz+=step(1700.,z(clamp(p,0.,1.)))*(1.-float(i)/28.); }
+            for(int i=0;i<28;i++){ p+=paso; luz+=step(3000.,z(clamp(p,0.,1.)))*(1.-float(i)/28.); }
             c+=vec3(1.,.72,.42)*luz/28.*rayos*(1.-smoothstep(0.,1.1,length(sol-v)));
           }
           c+=texture2D(glow,v).rgb*.75 + flash;
