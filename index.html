@@ -10,17 +10,12 @@
 </head>
 <body>
 <canvas id="lienzo"></canvas>
-<div id="menu" class="capa">
-  <h1>CUATRO MUNDOS</h1>
-  <p>La carrera por el Taller Llanos</p>
-  <button id="bJugar">Ver historia y correr</button>
-  <button id="bDirecto">Correr sin historia</button>
-  <small>Flechas o WASD: manejar · Espacio: derrape · Shift: turbo<br>C: cámara · Q: calidad · M: silencio · R: reiniciar</small>
-</div>
+<div id="panel" class="capa">Cargando el mapa…</div>
 <div id="hud" class="oculto">
-  <div id="info"><b id="pos"></b><span id="vuelta"></span><span id="tiempo"></span></div>
-  <div id="vel"><b id="kmh">0</b> km/h<div id="barra"><i id="turbo"></i></div></div>
-  <canvas id="mini" width="180" height="180"></canvas>
+  <button id="bMenu">☰ Menú</button>
+  <div id="info"><b id="pos"></b><span id="vuelta"></span><span id="tiempo"></span><span id="mejor"></span></div>
+  <div id="vel"><span id="marcha"></span><b id="kmh">0</b> km/h<div id="barra"><i id="turbo"></i></div></div>
+  <canvas id="mini" width="190" height="190"></canvas>
   <div id="aviso"></div>
 </div>
 <div id="dialogo" class="oculto"><b id="quien"></b><span id="texto"></span><small>Enter o toca: seguir · Esc: saltar</small></div>
@@ -28,7 +23,6 @@
   <div><button data-t="izq">◀</button><button data-t="der">▶</button></div>
   <div><button data-t="derrape">DERRAPE</button><button data-t="turbo">TURBO</button><button data-t="freno">▼</button><button data-t="gas">▲</button></div>
 </div>
-<div id="fin" class="capa oculto"><h1 id="finT"></h1><p id="finP"></p><button id="bOtra">Correr otra vez</button></div>
 <script src="libs/three.min.js"></script>
 <script src="personajes/autos.js"></script>
 <script src="documentos/guion.js"></script>
@@ -37,6 +31,7 @@
 <script src="codigo/graficos.js"></script>
 <script src="codigo/autos3d.js"></script>
 <script src="codigo/juego.js"></script>
+<script src="codigo/menu.js"></script>
 <script>if('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js');</script>
 </body>
 </html>
