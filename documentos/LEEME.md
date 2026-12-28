@@ -6,7 +6,7 @@
 
 ## Controles
 Flechas o WASD: manejar · Espacio: derrape (carga turbo) · Shift: turbo · C: cámara
-Q: calidad alta/baja (usa baja si va lento; quita efectos y reflejo) · M: silencio · R: reiniciar
+Esc o ☰: pausa y menú · Q: calidad alta/baja · M: silencio · R: reiniciar
 
 ## Subir a GitHub
 1. Entra a github.com y crea una cuenta.
@@ -27,7 +27,7 @@ iPhone (Safari): Compartir > Agregar a inicio. Juega con el celular en horizonta
 
 ## Carpetas
 - `index.html`: la página que abre todo
-- `codigo/`: mapa, gráficos, autos en 3D y reglas de la carrera
+- `codigo/`: mapa, gráficos, autos en 3D, reglas de la carrera y menús (`menu.js`)
 - `personajes/autos.js`: AQUÍ cambias colores, tamaño, forma, número, calcomanía y velocidad
 - `sonidos/sonidos.js`: música y efectos
 - `documentos/`: este archivo y el guion (`guion.js`, puedes editar los textos)
@@ -39,3 +39,7 @@ La calcomanía (`imagen`) solo se ve con el juego publicado, no con doble clic.
 ## De dónde salen las cosas
 - Música, efectos, texturas y modelos: generados con código en este proyecto (no se descargó nada).
 - Librería 3D: three.js, licencia MIT (ver `libs/LICENCIA-three.txt`).
+
+## Versión 2: modos de juego
+Campeonato (3 capítulos), Carrera rápida, Contrarreloj con auto fantasma, Garaje (carrocerías, colores, mejoras) y Opciones.
+La partida se guarda en el navegador de cada dispositivo (no se pasa de la computadora al celular).
